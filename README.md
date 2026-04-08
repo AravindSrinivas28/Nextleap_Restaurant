@@ -1,6 +1,6 @@
-# TaskZomato
+# TaskZomato / Nextleap Restaurant
 
-AI-powered restaurant recommendation service (Zomato-style), built in phases per [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+AI-powered restaurant recommendation service (Zomato-style), built in phases per [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Repository: [Nextleap_Restaurant](https://github.com/AravindSrinivas28/Nextleap_Restaurant).
 
 ## Prerequisites
 
