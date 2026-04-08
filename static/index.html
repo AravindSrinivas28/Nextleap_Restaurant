@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Savor Pulse — Set Your Cravings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <div id="toast" class="toast-error" role="alert"></div>
+
+    <div class="app-shell">
+      <header class="top-bar">
+        <div>
+          <div class="brand" id="screen-title">Set Your Cravings</div>
+          <div class="location-pill" aria-hidden="true">
+            <span>📍</span> <span id="header-location">Your city</span>
+          </div>
+        </div>
+        <div class="avatar" aria-hidden="true"></div>
+      </header>
+
+      <!-- Preferences -->
+      <section id="screen-prefs" class="screen active" aria-labelledby="prefs-heading">
+        <h1 class="hero-headline" id="prefs-heading">Curate your <em>palette.</em></h1>
+        <p class="hero-sub">
+          Tell your AI concierge what you're craving, and we'll find a great seat in the city.
+        </p>
+
+        <div class="card">
+          <div class="card-label">Current location</div>
+          <label class="sr-only" for="location">Pick area from dataset</label>
+          <select id="location" class="select-location" required aria-describedby="location-custom-hint">
+            <option value="">Loading areas…</option>
+          </select>
+          <p id="location-custom-hint" class="location-custom-hint">
+            <label for="location-custom" class="location-custom-label">Or type a custom location</label>
+            <input
+              id="location-custom"
+              class="input-location input-location-narrow"
+              type="text"
+              autocomplete="off"
+              placeholder="e.g. Bangalore, Indiranagar"
+            />
+          </p>
+          <div class="ai-hint" id="location-hint" hidden>
+            ✨ Tip: pick a neighborhood above, or type <strong>metro, area</strong> for a tighter search.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Price point</div>
+          <div class="segmented" role="group" aria-label="Budget">
+            <input type="radio" name="budget" id="b-low" value="low" />
+            <label for="b-low">Low</label>
+            <input type="radio" name="budget" id="b-medium" value="medium" checked />
+            <label for="b-medium">Medium</label>
+            <input type="radio" name="budget" id="b-high" value="high" />
+            <label for="b-high">High</label>
+          </div>
+          <p class="budget-help" id="budget-help" aria-live="polite"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Minimum rating</div>
+          <div class="rating-row">
+            <button type="button" class="stepper-btn" id="rating-minus" aria-label="Decrease minimum rating">−</button>
+            <span class="rating-value" id="rating-value" aria-live="polite">4.0</span>
+            <button type="button" class="stepper-btn" id="rating-plus" aria-label="Increase minimum rating">+</button>
+          </div>
+          <div class="stars" id="rating-stars" aria-hidden="true">★★★★★</div>
+        </div>
+
+        <div class="card">
+          <div class="card-label" style="display: flex; justify-content: space-between; align-items: center">
+            <span>Select cuisines</span>
+          </div>
+          <div class="chip-row" id="cuisine-chips" role="group" aria-label="Cuisines"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Specific vibes or requests</div>
+          <label class="sr-only" for="notes">Optional notes for the AI</label>
+          <textarea
+            id="notes"
+            class="notes-area"
+            placeholder="e.g. family-friendly, quick service, rooftop seating..."
+            maxlength="500"
+          ></textarea>
+        </div>
+
+        <button type="button" class="btn-primary" id="btn-find">
+          <span>🍴</span> Find my table
+        </button>
+        <p class="status-line" id="prefs-status"></p>
+      </section>
+
+      <!-- Loading -->
+      <section id="screen-loading" class="screen" aria-busy="true" aria-labelledby="loading-heading">
+        <div class="loading-head">
+          <span class="loading-badge">✨ AI concierge active</span>
+          <h2 class="hero-headline" id="loading-heading" style="font-size: 1.5rem">Finding the best bites…</h2>
+        </div>
+        <div class="progress-wrap">
+          <p style="margin: 0; font-size: 0.9rem; color: var(--color-muted)" id="loading-flavor"></p>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <p style="margin: 10px 0 0; font-size: 0.65rem; letter-spacing: 0.06em; color: var(--color-muted)">
+            SCANNING VENUES FROM DATASET
+          </p>
+        </div>
+        <div class="skeleton-card"><div class="skeleton-hero"></div><div class="skeleton-lines"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
+        <div class="skeleton-card"><div class="skeleton-hero"></div><div class="skeleton-lines"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
+      </section>
+
+      <!-- Results -->
+      <section id="screen-results" class="screen" aria-live="polite" aria-labelledby="results-kicker">
+        <p class="results-kicker" id="results-kicker">Top matches for you</p>
+        <h2 class="results-headline" id="results-summary">Here are strong matches for your budget and cuisine.</h2>
+        <div class="badge-row" id="results-badges"></div>
+        <div id="fallback-banner" class="banner-fallback" hidden></div>
+        <div id="results-cards"></div>
+        <button type="button" class="btn-secondary" id="btn-back">← Adjust filters</button>
+      </section>
+
+      <!-- Empty -->
+      <section id="screen-empty" class="screen" aria-labelledby="empty-title">
+        <div id="empty-fallback-banner" class="banner-fallback" hidden></div>
+        <div class="empty-hero card">
+          <div class="empty-icon" aria-hidden="true">🔍🍴</div>
+          <h2 class="empty-title" id="empty-title">A bit too specific?</h2>
+          <p class="empty-body">
+            Even for a concierge with impeccable taste, this search is a tough one. Let's try adjusting the palate.
+          </p>
+        </div>
+        <div id="empty-suggestions"></div>
+        <button type="button" class="btn-primary" id="btn-empty-back">Adjust filters</button>
+      </section>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Main">
+      <button type="button" class="active" id="nav-home" aria-current="page">🍴<br />HOME</button>
+      <button type="button" disabled title="Coming soon">🔖<br />SAVED</button>
+      <button type="button" disabled title="Coming soon">👤<br />PROFILE</button>
+    </nav>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+# Primary key (lowercase) -> alternate tokens that should match the same user intent.
+# Matching is case-insensitive; restaurant cuisines are normalized to lowercase in Phase 1.
+chinese:
+  - indo-chinese
+  - szechuan
+  - schezwan
+  - pan-asian
+italian:
+  - continental
+indian:
+  - north indian
+  - south indian
+  - mughlai
+  - biryani
+north indian:
+  - mughlai
+  - punjabi
+  - awadhi
+south indian:
+  - chettinad
+  - kerala
+  - andhra
+mexican:
+  - tex-mex
+thai:
+  - thai
+japanese:
+  - sushi
+  - ramen

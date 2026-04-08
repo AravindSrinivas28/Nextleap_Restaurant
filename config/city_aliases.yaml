@@ -1,0 +1,7 @@
+# Lowercase alias -> canonical city label (match dataset `city` / listed_in(city) when possible).
+bengaluru: Bangalore
+bombay: Mumbai
+calcutta: Kolkata
+gurgaon: Gurgaon
+gurugram: Gurgaon
+noida: Noida

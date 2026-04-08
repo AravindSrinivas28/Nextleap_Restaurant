@@ -1,0 +1,17 @@
+# Maps Hugging Face dataset columns to internal names before cleaning.
+# Dataset: ManikaSaini/zomato-restaurant-recommendation (train split).
+# If the hub schema changes, update this file instead of Python constants.
+
+dataset:
+  id: ManikaSaini/zomato-restaurant-recommendation
+  split: train
+
+# source_column_on_hub: internal_column
+columns:
+  name: name
+  listed_in(city): city
+  location: area
+  cuisines: raw_cuisines
+  approx_cost(for two people): approx_cost_raw
+  rate: rate_raw
+  votes: review_count

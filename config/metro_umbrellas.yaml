@@ -1,0 +1,11 @@
+# User search terms (lowercase) that are NOT literal values in the processed ``city`` column.
+# The Hugging Face Zomato export uses neighborhood names in ``listed_in(city)`` (e.g. BTM,
+# Indiranagar) rather than the metro name. When a term appears here and is absent from
+# ``known_cities`` from Parquet, retrieval skips the city predicate (still applies area, budget,
+# cuisines, rating). Extend this file if you add multi-metro Parquet builds.
+
+match_any_listed_city:
+  - bangalore
+  - bengaluru
+  - blr
+  - bengaluru urban

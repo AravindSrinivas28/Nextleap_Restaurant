@@ -1,0 +1,26 @@
+---
+description: Keep data/prompt.md in sync with all Cursor agent transcripts
+alwaysApply: true
+---
+
+# Prompt log (`data/prompt.md`)
+
+This project records **every user prompt from all Cursor agent / chat sessions** for this workspace, not only the current thread.
+
+## After you finish addressing the user’s request
+
+1. From the repository root, run:
+
+   ```bash
+   python scripts/sync_prompt_log.py
+   ```
+
+2. If that fails (e.g. transcripts directory missing on this machine), say so briefly and suggest setting `CURSOR_AGENT_TRANSCRIPTS` to the folder that contains `*.jsonl` transcript files.
+
+The script **regenerates** the block between `<!-- BEGIN_PROMPT_LOG_SYNC -->` and `<!-- END_PROMPT_LOG_SYNC -->` in `data/prompt.md`. Do not hand-edit that block.
+
+## Skip running the sync
+
+Only for trivial replies with **no new project instruction** (e.g. “thanks”, “ok”).
+
+Do **not** ask the user to run the sync unless they prefer to; run it when you have shell access.
